@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nusaocean — Ekspor Tuna Indonesia & Impor Salmon Atlantik</title>
+  <meta
+    name="description"
+    content="Mitra perdagangan B2B ekspor ikan Tuna Indonesia kualitas sashimi dan impor Salmon Atlantik Norwegia dengan rantai dingin terkontrol dari Jakarta & Bitung."
+  />
+  <meta property="og:title" content="nusaocean — Ekspor Tuna Indonesia & Impor Salmon Atlantik" />
+  <meta
+    property="og:description"
+    content="Ekspor Yellowfin & Bigeye Tuna kualitas sashimi serta impor Atlantic Salmon segar Norwegia dengan standar rantai dingin presisi."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/images/hero-seafood.webp" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="nusaocean home">
+        <svg class="brand-mark" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+          <path d="M2 16.5C6.5 9.5 11.5 7 17.5 7C22.5 7 25.5 10.5 27 13C23.5 17.5 18.5 20.5 12.5 20.5C7.5 20.5 4 18.5 2 16.5Z" fill="currentColor" />
+          <path d="M2 16.5C7 13.8 12.2 12.6 17.5 12.6C21.5 12.6 24.5 13.2 27 13C24 17.2 18.8 20.5 12.5 20.5C7.8 20.5 4.2 18.6 2 16.5Z" fill="#1565D8" />
+        </svg>
+        <span class="brand-wordmark">nusaocean</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services" data-i18n="navServices">Layanan</a>
+        <a href="#products" data-i18n="navProducts">Produk</a>
+        <a href="#about" data-i18n="navAbout">Tentang</a>
+        <a href="#insights" data-i18n="navInsights">Penjelasan</a>
+        <a href="#contact" data-i18n="navContact">Kontak</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true">ID</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+          data-i18n-aria="menuOpenLabel"
+          aria-label="Buka menu navigasi"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="nav-drawer" class="nav-drawer" aria-hidden="true" aria-label="Navigation drawer">
+    <div class="drawer-head">
+      <div>
+        <span class="micro-label" data-i18n="drawerTitle">Navigasi</span>
+        <p class="drawer-subtitle" data-i18n="drawerSubtitle">Ekspor Tuna Indonesia & Impor Salmon Atlantik</p>
+      </div>
+      <button
+        type="button"
+        id="drawer-close"
+        class="icon-btn"
+        data-i18n-aria="menuCloseLabel"
+        aria-label="Tutup menu"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <ul class="drawer-links">
+      <li><a href="#services" class="drawer-link"><span class="drawer-num">01</span><span data-i18n="navServices">Layanan</span></a></li>
+      <li><a href="#products" class="drawer-link"><span class="drawer-num">02</span><span data-i18n="navProducts">Produk</span></a></li>
+      <li><a href="#about" class="drawer-link"><span class="drawer-num">03</span><span data-i18n="navAbout">Tentang</span></a></li>
+      <li><a href="#insights" class="drawer-link"><span class="drawer-num">04</span><span data-i18n="navInsights">Penjelasan</span></a></li>
+      <li><a href="#contact" class="drawer-link"><span class="drawer-num">05</span><span data-i18n="navContact">Kontak</span></a></li>
+    </ul>
+
+    <div class="drawer-foot">
+      <p class="micro-label" data-i18n="footerLocationLabel">Operasional</p>
+      <p class="drawer-meta" id="drawer-location">Jakarta Utara & Bitung, Indonesia</p>
+      <a href="mailto:trade@nusaocean.co.id" class="drawer-email">trade@nusaocean.co.id →</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Band 1: Asymmetric Editorial Hero -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-top-grid">
+          <h1 class="hero-title">
+            <span data-i18n="heroTitleLine1">Menghubungkan perikanan</span>
+            <span data-i18n="heroTitleLine2">Tuna Indonesia & pasokan</span>
+            <span data-i18n="heroTitleLine3">Salmon global.</span>
+          </h1>
+
+          <figure class="hero-media">
+            <img
+              src="./assets/images/hero-seafood.webp"
+              alt="Sashimi-grade Yellowfin Tuna loin and Norwegian Atlantic Salmon fillet on cool limestone with crushed ice"
+              width="1200"
+              height="675"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        </div>
+
+        <div class="hero-meta-block">
+          <p class="hero-meta" data-i18n="heroMeta">Berbasis di Jakarta & Bitung, Indonesia · HACCP & EU-Approved</p>
+          <ul class="hero-facts" aria-label="Trade capabilities">
+            <li data-i18n="heroFact1">Ekspor Tuna ULT -60°C</li>
+            <li data-i18n="heroFact2">Impor Salmon Segar 0–2°C</li>
+            <li data-i18n="heroFact3">BKIPM · SKP · EU Catch Cert</li>
+          </ul>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <a href="#services" class="text-link-down">
+            <span data-i18n="heroScrollLink">Layanan kami</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+
+          <div class="social-row">
+            <a href="#contact" class="circle-icon" aria-label="Direct inquiry email">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="1.5" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/6281128904410"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="circle-icon"
+              aria-label="WhatsApp trade desk"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 12 19.5c-1.3 0-2.5-.3-3.6-.9L5 19z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: 50/50 Split Services -->
+    <section id="services" class="services-split">
+      <div class="services-media-col">
+        <img
+          src="./assets/images/services-tuna.webp"
+          alt="Clean portioning of sashimi-grade ruby Yellowfin Tuna block inside cold-chain processing room"
+          width="1000"
+          height="1250"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="services-panel-col">
+        <div class="services-panel-inner">
+          <span class="micro-label" data-i18n="servicesEyebrow">Layanan kami</span>
+
+          <div class="services-heading-row">
+            <h2 class="section-heading" data-i18n="servicesHeading">Cara Kami Menjaga Kualitas</h2>
+            <a href="#contact" class="icon-btn" aria-label="Contact services team">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="1.5" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+            </a>
+          </div>
+
+          <div id="services-grid" class="services-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Selected Products -->
+    <section id="products" class="products-section">
+      <div class="container">
+        <div class="products-split-layout">
+          <div class="products-intro-col">
+            <div class="products-intro-sticky">
+              <span class="micro-label" data-i18n="productsEyebrow">Katalog produk</span>
+              <h2 class="section-heading products-heading" data-i18n="productsHeading">
+                Pilihan produk unggulan dengan kendali rantai dingin ketat.
+              </h2>
+
+              <div class="filter-tabs" role="tablist" aria-label="Product category filter">
+                <button
+                  type="button"
+                  class="filter-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-filter="all"
+                  data-i18n="filterAll"
+                >
+                  Semua
+                </button>
+                <button
+                  type="button"
+                  class="filter-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="export-tuna"
+                  data-i18n="filterExportTuna"
+                >
+                  Ekspor Tuna
+                </button>
+                <button
+                  type="button"
+                  class="filter-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="import-salmon"
+                  data-i18n="filterImportSalmon"
+                >
+                  Impor Salmon
+                </button>
+              </div>
+
+              <div class="products-intro-footer">
+                <a href="#contact" class="icon-btn" aria-label="Request product catalog quote">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="1.5" />
+                    <path d="M3 7l9 6 9-6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="products-list-col">
+            <div id="products-list" class="products-list"></div>
+
+            <div class="products-matrix-toggle-wrap">
+              <button type="button" id="toggle-matrix-btn" class="text-action-btn" aria-expanded="false" aria-controls="spec-matrix-panel">
+                <span data-i18n="productsViewAll">Lihat semua spesifikasi produk</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="spec-matrix-panel" class="spec-matrix-panel" hidden>
+          <div class="table-scroll">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th data-i18n="specColProduct">Produk</th>
+                  <th data-i18n="specColSpecies">Spesies</th>
+                  <th data-i18n="specColFlow">Arus</th>
+                  <th data-i18n="specColGrade">Grade</th>
+                  <th data-i18n="specColTemp">Suhu</th>
+                  <th data-i18n="specColMoq">MOQ</th>
+                  <th data-i18n="specColHsCode">HS Code</th>
+                </tr>
+              </thead>
+              <tbody id="spec-matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Deep Ocean Navy About & Quote -->
+    <section id="about" class="about-section">
+      <div class="container about-grid">
+        <figure class="about-media">
+          <img
+            src="./assets/images/about-maritime.webp"
+            alt="Deep-blue ocean cargo vessel crossing calm Indonesian waters at blue hour"
+            width="900"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <div class="about-content">
+          <div class="about-top">
+            <span class="micro-label micro-label--light" data-i18n="aboutEyebrow">Perusahaan</span>
+            <h2 class="section-heading section-heading--light about-heading" data-i18n="aboutHeading">
+              Mitra perdagangan laut dengan standar dingin teruji dan kepatuhan penuh.
+            </h2>
+
+            <ul class="cert-strip" aria-label="Certifications">
+              <li>HACCP</li>
+              <li>BRCGS</li>
+              <li>SKP KKP</li>
+              <li>EU APPROVED</li>
+              <li>FDA</li>
+              <li>HALAL MUI</li>
+            </ul>
+
+            <button type="button" class="text-action-btn text-action-btn--light open-compliance-btn">
+              <span data-i18n="aboutLink">Pelajari standar kepatuhan</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="about-quote-block">
+            <blockquote class="about-quote" data-i18n="aboutQuote">
+              “Kesegaran Tuna dan Salmon bukan soal keberuntungan. Ia dijaga lewat ketepatan suhu, pencatatan asal tangkapan, dan ketelitian di setiap pelabuhan.”
+            </blockquote>
+
+            <div class="about-author-row">
+              <div class="author-identity">
+                <img
+                  src="./assets/images/portrait-director.webp"
+                  alt="Hendra Wijaya, Export-Import Director & Co-Founder"
+                  width="88"
+                  height="88"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <p class="author-name" data-i18n="aboutAuthorName">Hendra Wijaya</p>
+                  <p class="author-role" data-i18n="aboutAuthorRole">Export-Import Director · Co-Founder</p>
+                </div>
+              </div>
+
+              <div class="social-row social-row--light">
+                <a href="mailto:trade@nusaocean.co.id" class="circle-icon circle-icon--light" aria-label="Email director">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="1.5" />
+                    <path d="M3 7l9 6 9-6" />
+                  </svg>
+                </a>
+                <a
+                  href="https://wa.me/6281128904410"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="circle-icon circle-icon--light"
+                  aria-label="WhatsApp director"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 12 19.5c-1.3 0-2.5-.3-3.6-.9L5 19z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Product Explanations & Trade Guides -->
+    <section id="insights" class="insights-section">
+      <div class="container">
+        <div class="insights-head">
+          <div>
+            <span class="micro-label" data-i18n="insightsEyebrow">Penjelasan & Panduan</span>
+            <h2 class="section-heading insights-heading" data-i18n="insightsHeading">
+              Penjelasan Produk & Panduan Ekspor-Impor
+            </h2>
+          </div>
+
+          <button type="button" class="text-action-btn open-compliance-btn">
+            <span data-i18n="insightsViewAll">Lihat kepatuhan lengkap</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div id="guides-grid" class="guides-grid"></div>
+      </div>
+    </section>
+
+    <!-- Band 6: Wide Panoramic Ocean Banner -->
+    <section class="banner-section" aria-label="Indonesian maritime horizon">
+      <img
+        src="./assets/images/banner-ocean.webp"
+        alt="Calm deep cobalt-blue Indonesian ocean horizon under pale cool morning mist"
+        width="1800"
+        height="640"
+        loading="lazy"
+        decoding="async"
+      />
+    </section>
+  </main>
+
+  <!-- Band 7: Deep Ocean Navy Footer + Signature Pure White Contact Card -->
+  <footer id="contact" class="footer-section">
+    <div class="container footer-grid">
+      <div class="footer-left">
+        <div class="footer-brand-block">
+          <a href="#top" class="brand-link brand-link--light" aria-label="nusaocean top">
+            <svg class="brand-mark" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+              <path d="M2 16.5C6.5 9.5 11.5 7 17.5 7C22.5 7 25.5 10.5 27 13C23.5 17.5 18.5 20.5 12.5 20.5C7.5 20.5 4 18.5 2 16.5Z" fill="#FFFFFF" />
+              <path d="M2 16.5C7 13.8 12.2 12.6 17.5 12.6C21.5 12.6 24.5 13.2 27 13C24 17.2 18.8 20.5 12.5 20.5C7.8 20.5 4.2 18.6 2 16.5Z" fill="#3B82F6" />
+            </svg>
+            <span class="brand-wordmark">nusaocean</span>
+          </a>
+
+          <h2 class="footer-statement">
+            <span data-i18n="footerTitleLine1">Pasokan Tuna Indonesia</span>
+            <span data-i18n="footerTitleLine2">dan Salmon Atlantik dengan</span>
+            <span data-i18n="footerTitleLine3">rantai dingin presisi.</span>
+          </h2>
+        </div>
+
+        <div class="footer-meta-grid">
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="#services" data-i18n="navServices">Layanan</a>
+            <a href="#products" data-i18n="navProducts">Produk</a>
+            <a href="#about" data-i18n="navAbout">Tentang</a>
+            <a href="#insights" data-i18n="navInsights">Penjelasan</a>
+            <a href="#contact" data-i18n="navContact">Kontak</a>
+          </nav>
+
+          <div class="footer-location">
+            <p class="footer-location-city" id="footer-location-text">Jakarta Utara & Bitung, Indonesia</p>
+            <p class="footer-contact-line">
+              <a href="tel:+622150894410">+62 21 5089 4410</a>
+            </p>
+            <p class="footer-contact-line">
+              <a href="https://wa.me/6281128904410" target="_blank" rel="noopener noreferrer">WhatsApp +62 811-2890-4410</a>
+            </p>
+          </div>
+
+          <p class="footer-legal" data-i18n="footerCopyright">
+            © 2026 PT Nusa Ocean Maritim. Seluruh hak cipta dilindungi.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <span class="micro-label" data-i18n="contactEyebrow">Mulai Penawaran</span>
+        <h3 class="contact-card-heading" data-i18n="contactHeading">
+          Ceritakan kebutuhan pasokan Tuna atau Salmon Anda.
+        </h3>
+
+        <form id="rfq-form" class="rfq-form" novalidate>
+          <div class="field-group">
+            <label for="rfq-name" data-i18n="formNameLabel">Nama / Perusahaan</label>
+            <input
+              id="rfq-name"
+              name="name"
+              type="text"
+              autocomplete="organization"
+              data-i18n-placeholder="formNamePlaceholder"
+              placeholder="Contoh: Budi Santoso — PT Samudra Kuliner"
+              required
+            />
+            <p class="field-error" id="err-name" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="rfq-contact" data-i18n="formContactLabel">Email atau WhatsApp</label>
+            <input
+              id="rfq-contact"
+              name="contact"
+              type="text"
+              autocomplete="email"
+              data-i18n-placeholder="formContactPlaceholder"
+              placeholder="nama@perusahaan.com atau +62 811..."
+              required
+            />
+            <p class="field-error" id="err-contact" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="rfq-topic" data-i18n="formTopicLabel">Jenis Kebutuhan</label>
+            <select id="rfq-topic" name="topic">
+              <option value="export-tuna" data-i18n="formTopicExport">Ekspor Tuna Indonesia</option>
+              <option value="import-salmon" data-i18n="formTopicImport">Impor Salmon Atlantik</option>
+              <option value="both" data-i18n="formTopicBoth">Keduanya (Ekspor & Impor)</option>
+            </select>
+            <p class="field-error" id="err-topic" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="rfq-message" data-i18n="formMessageLabel">Detail Produk & Estimasi Volume</label>
+            <textarea
+              id="rfq-message"
+              name="message"
+              rows="3"
+              data-i18n-placeholder="formMessagePlaceholder"
+              placeholder="Contoh: Yellowfin Loin Grade AAA 1.5 ton/bulan tujuan Tokyo atau Salmon HOG 800 kg/minggu Jakarta..."
+              required
+            ></textarea>
+            <p class="field-error" id="err-message" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="primary-btn" data-i18n="formSubmit">Siapkan Penawaran</button>
+        </form>
+
+        <div id="rfq-result" class="rfq-result" hidden aria-live="polite">
+          <p class="rfq-result-title" data-i18n="formSuccessHeading">Ringkasan permintaan siap dikirim</p>
+          <p class="rfq-result-body" data-i18n="formSuccessBody">
+            Pilih kanal tercepat di bawah ini atau salin ringkasan RFQ Anda.
+          </p>
+          <div class="rfq-actions">
+            <a id="rfq-whatsapp-link" class="rfq-action-primary" href="#" target="_blank" rel="noopener noreferrer" data-i18n="formSendWhatsApp">
+              Kirim via WhatsApp
+            </a>
+            <a id="rfq-email-link" class="rfq-action-secondary" href="#" data-i18n="formSendEmail">
+              Buka Aplikasi Email
+            </a>
+            <button type="button" id="rfq-copy-btn" class="rfq-action-secondary" data-i18n="formCopySummary">
+              Salin Ringkasan
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-card-email-block">
+          <span class="micro-label" data-i18n="formDirectEmailLabel">Email langsung</span>
+          <a href="mailto:trade@nusaocean.co.id" class="big-email-link">
+            <span>trade@nusaocean.co.id</span>
+            <span class="big-email-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Product Specification & Trade Guide Modal -->
+  <dialog id="detail-modal" class="detail-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div>
+          <span id="modal-eyebrow" class="micro-label"></span>
+          <h2 id="modal-title" class="modal-title"></h2>
+        </div>
+        <button
+          type="button"
+          id="modal-close-btn"
+          class="icon-btn"
+          data-i18n-aria="modalCloseLabel"
+          aria-label="Tutup dialog"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

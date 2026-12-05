@@ -25,12 +25,12 @@
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header site-header--hero" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand-link" aria-label="nusaocean home">
         <svg class="brand-mark" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
           <path d="M2 16.5C6.5 9.5 11.5 7 17.5 7C22.5 7 25.5 10.5 27 13C23.5 17.5 18.5 20.5 12.5 20.5C7.5 20.5 4 18.5 2 16.5Z" fill="currentColor" />
-          <path d="M2 16.5C7 13.8 12.2 12.6 17.5 12.6C21.5 12.6 24.5 13.2 27 13C24 17.2 18.8 20.5 12.5 20.5C7.8 20.5 4.2 18.6 2 16.5Z" fill="#1565D8" />
+          <path d="M2 16.5C7 13.8 12.2 12.6 17.5 12.6C21.5 12.6 24.5 13.2 27 13C24 17.2 18.8 20.5 12.5 20.5C7.8 20.5 4.2 18.6 2 16.5Z" fill="#3B82F6" />
         </svg>
         <span class="brand-wordmark">nusaocean</span>
       </a>
@@ -64,6 +64,7 @@
         </button>
       </div>
     </div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
@@ -102,26 +103,172 @@
   </aside>
 
   <main>
-    <!-- Band 1: Asymmetric Editorial Hero -->
-    <section id="hero" class="hero-section">
+    <!-- Band 1: Full-Bleed Hero Background Video + Precision Fresh Tuna Slicing Animation -->
+    <section id="hero" class="hero-section hero-section--video">
+      <div class="hero-video-layer">
+        <video
+          id="hero-video"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="./assets/images/services-tuna.webp"
+          aria-hidden="true"
+        >
+          <source src="./assets/video/hero-tuna-slicing.webm" type="video/webm" />
+          <source src="./assets/video/hero-tuna-slicing.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
       <div class="container hero-container">
         <div class="hero-top-grid">
-          <h1 class="hero-title">
-            <span data-i18n="heroTitleLine1">Menghubungkan perikanan</span>
-            <span data-i18n="heroTitleLine2">Tuna Indonesia & pasokan</span>
-            <span data-i18n="heroTitleLine3">Salmon global.</span>
-          </h1>
+          <div class="hero-headline-col">
+            <div class="hero-live-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-i18n="videoBadge">Live · Pemotongan Tuna Fresh</span>
+            </div>
 
-          <figure class="hero-media">
-            <img
-              src="./assets/images/hero-seafood.webp"
-              alt="Sashimi-grade Yellowfin Tuna loin and Norwegian Atlantic Salmon fillet on cool limestone with crushed ice"
-              width="1200"
-              height="675"
-              loading="eager"
-              decoding="async"
-            />
-          </figure>
+            <h1 class="hero-title">
+              <span class="line-mask"><span class="line-inner" style="--line-delay: 0.08s;" data-i18n="heroTitleLine1">Menghubungkan perikanan</span></span>
+              <span class="line-mask"><span class="line-inner" style="--line-delay: 0.20s;" data-i18n="heroTitleLine2">Tuna Indonesia & pasokan</span></span>
+              <span class="line-mask"><span class="line-inner" style="--line-delay: 0.32s;" data-i18n="heroTitleLine3">Salmon global.</span></span>
+            </h1>
+          </div>
+
+          <aside id="tuna-cut-stage" class="tuna-stage-card" aria-label="Fresh Yellowfin Tuna Slicing Animation">
+            <div class="tuna-stage-head">
+              <span class="micro-label micro-label--light" data-i18n="slicingEyebrow">Presisi Potongan · Grade AAA</span>
+              <span class="temp-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span data-i18n="slicingTemp">-60°C ULT</span>
+              </span>
+            </div>
+
+            <div class="tuna-cut-canvas">
+              <svg
+                id="tuna-cut-svg"
+                class="tuna-cut-svg is-playing"
+                viewBox="0 0 420 220"
+                role="img"
+                aria-label="Animasi pemotongan ikan tuna fresh sashimi presisi"
+              >
+                <defs>
+                  <linearGradient id="boardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#173154" />
+                    <stop offset="100%" stop-color="#0B1C34" />
+                  </linearGradient>
+                  <linearGradient id="tunaDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#9B162C" />
+                    <stop offset="55%" stop-color="#CF2B44" />
+                    <stop offset="100%" stop-color="#E74E5B" />
+                  </linearGradient>
+                  <linearGradient id="tunaFlesh" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#BA2139" />
+                    <stop offset="60%" stop-color="#EC5665" />
+                    <stop offset="100%" stop-color="#FF838C" />
+                  </linearGradient>
+                  <linearGradient id="tunaGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,255,255,0.34)" />
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                  </linearGradient>
+                  <linearGradient id="steelBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="50%" stop-color="#D4E3F6" />
+                    <stop offset="100%" stop-color="#879FC2" />
+                  </linearGradient>
+                  <linearGradient id="ebonyHandle" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0B172B" />
+                    <stop offset="100%" stop-color="#223D66" />
+                  </linearGradient>
+                  <radialGradient id="mistGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="rgba(230,241,252,0.34)" />
+                    <stop offset="100%" stop-color="rgba(230,241,252,0)" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Cool architectural slate cutting surface -->
+                <rect x="20" y="152" width="380" height="44" rx="5" fill="url(#boardGrad)" stroke="rgba(230,241,252,0.22)" stroke-width="1" />
+                <line x1="26" y1="154" x2="394" y2="154" stroke="rgba(230,241,252,0.35)" stroke-width="1" />
+
+                <!-- Crushed ice accents -->
+                <polygon points="48,162 56,158 61,164 52,167" fill="rgba(230,241,252,0.45)" />
+                <polygon points="342,164 352,159 357,165 347,168" fill="rgba(230,241,252,0.42)" />
+                <circle cx="312" cy="166" r="2.2" fill="rgba(230,241,252,0.5)" />
+                <circle cx="72" cy="167" r="1.8" fill="rgba(230,241,252,0.4)" />
+
+                <!-- Precision 18mm ruler ticks -->
+                <g class="cut-guides" stroke="rgba(147,197,253,0.65)" stroke-width="1" stroke-dasharray="3 3">
+                  <line x1="186" y1="90" x2="186" y2="178" />
+                  <line x1="214" y1="90" x2="214" y2="178" />
+                  <line x1="242" y1="90" x2="242" y2="178" />
+                </g>
+                <text x="186" y="188" fill="#9EB1CB" font-size="9" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="0.06em">18 mm</text>
+                <text x="214" y="188" fill="#9EB1CB" font-size="9" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="0.06em">18 mm</text>
+                <text x="242" y="188" fill="#9EB1CB" font-size="9" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="0.06em">18 mm</text>
+
+                <!-- Main Fresh Yellowfin Tuna Loin Block -->
+                <g class="tuna-loin-base">
+                  <path d="M56,118 C64,100 94,94 146,94 L186,94 L186,158 L56,158 Z" fill="url(#tunaDeep)" />
+                  <path d="M62,118 C72,104 98,98 148,98 L184,98 L184,122 L62,122 Z" fill="url(#tunaGloss)" opacity="0.55" />
+                  <path d="M74,132 Q115,126 176,133" fill="none" stroke="rgba(255,228,232,0.34)" stroke-width="1.3" />
+                  <path d="M78,144 Q124,138 178,145" fill="none" stroke="rgba(255,228,232,0.28)" stroke-width="1.1" />
+                  <rect x="182" y="94" width="4" height="64" fill="rgba(255,190,196,0.45)" />
+                </g>
+
+                <!-- Fresh Sashimi Slice 3 (Inner cut, detaches 3rd) -->
+                <g class="tuna-slice tuna-slice-3">
+                  <path d="M188,94 L212,94 L212,158 L188,158 Z" fill="url(#tunaDeep)" />
+                  <path d="M192,98 L210,98 L210,154 L192,154 Z" fill="url(#tunaFlesh)" />
+                  <path d="M194,114 Q202,110 208,116" fill="none" stroke="rgba(255,235,238,0.48)" stroke-width="1.2" />
+                  <rect x="190" y="96" width="20" height="10" fill="url(#tunaGloss)" opacity="0.55" />
+                </g>
+
+                <!-- Fresh Sashimi Slice 2 (Middle cut, detaches 2nd) -->
+                <g class="tuna-slice tuna-slice-2">
+                  <path d="M216,94 L240,94 L240,158 L216,158 Z" fill="url(#tunaDeep)" />
+                  <path d="M220,98 L238,98 L238,154 L220,154 Z" fill="url(#tunaFlesh)" />
+                  <path d="M222,116 Q230,111 236,118" fill="none" stroke="rgba(255,235,238,0.48)" stroke-width="1.2" />
+                  <rect x="218" y="96" width="20" height="10" fill="url(#tunaGloss)" opacity="0.55" />
+                </g>
+
+                <!-- Fresh Sashimi Slice 1 (Outer cut, detaches 1st) -->
+                <g class="tuna-slice tuna-slice-1">
+                  <path d="M244,94 L268,94 C272,96 274,104 274,116 L274,158 L244,158 Z" fill="url(#tunaDeep)" />
+                  <path d="M248,98 L266,98 L269,154 L248,154 Z" fill="url(#tunaFlesh)" />
+                  <path d="M250,118 Q258,113 265,120" fill="none" stroke="rgba(255,235,238,0.52)" stroke-width="1.2" />
+                  <rect x="246" y="96" width="20" height="10" fill="url(#tunaGloss)" opacity="0.55" />
+                </g>
+
+                <!-- Cold-Chain -60°C Mist Wisps -->
+                <g class="cold-mist-group" aria-hidden="true">
+                  <circle class="cold-mist cold-mist-1" cx="120" cy="86" r="18" fill="url(#mistGrad)" />
+                  <circle class="cold-mist cold-mist-2" cx="205" cy="82" r="22" fill="url(#mistGrad)" />
+                  <circle class="cold-mist cold-mist-3" cx="265" cy="88" r="16" fill="url(#mistGrad)" />
+                </g>
+
+                <!-- Gleaming Japanese Yanagiba Sashimi Blade -->
+                <g class="yanagiba-blade">
+                  <path d="M0,0 L122,-18 C134,-19 144,-14 148,-8 L138,-3 L0,5 Z" fill="url(#steelBlade)" />
+                  <line x1="2" y1="3.5" x2="140" y2="-6.5" stroke="#FFFFFF" stroke-width="1.2" opacity="0.9" />
+                  <rect x="-14" y="-3.5" width="16" height="9" rx="1.5" transform="rotate(-7)" fill="#3B82F6" opacity="0.85" />
+                  <rect x="-66" y="-8.5" width="54" height="11" rx="3" transform="rotate(-7)" fill="url(#ebonyHandle)" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="tuna-stage-foot">
+              <p class="tuna-stage-caption" data-i18n="slicingCaption">
+                Yellowfin Tuna Loin — potongan sashimi 18 mm tanpa drip loss.
+              </p>
+              <button type="button" id="replay-slice-btn" class="stage-replay-btn">
+                <span data-i18n="slicingReplayBtn">Potong ulang</span>
+                <span aria-hidden="true">↻</span>
+              </button>
+            </div>
+          </aside>
         </div>
 
         <div class="hero-meta-block">
@@ -134,29 +281,51 @@
         </div>
 
         <div class="hero-bottom-bar">
-          <a href="#services" class="text-link-down">
-            <span data-i18n="heroScrollLink">Layanan kami</span>
-            <span aria-hidden="true">↓</span>
-          </a>
+          <div class="hero-cta-row">
+            <a href="#services" class="text-link-down text-link-down--light">
+              <span data-i18n="heroScrollLink">Layanan kami</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#products" class="text-action-btn text-action-btn--light">
+              <span data-i18n="heroProductsCta">Lihat katalog</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
 
-          <div class="social-row">
-            <a href="#contact" class="circle-icon" aria-label="Direct inquiry email">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="1.5" />
-                <path d="M3 7l9 6 9-6" />
-              </svg>
-            </a>
-            <a
-              href="https://wa.me/6281128904410"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="circle-icon"
-              aria-label="WhatsApp trade desk"
+          <div class="hero-controls-right">
+            <button
+              type="button"
+              id="hero-video-toggle"
+              class="video-control-btn"
+              aria-pressed="false"
+              aria-label="Jeda video latar"
             >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 12 19.5c-1.3 0-2.5-.3-3.6-.9L5 19z" />
-              </svg>
-            </a>
+              <span class="video-control-icon" id="video-control-icon" aria-hidden="true">❚❚</span>
+              <span id="video-control-label" data-i18n="videoPauseText">Jeda</span>
+              <span class="video-progress-track" aria-hidden="true">
+                <span id="hero-video-progress" class="video-progress-fill"></span>
+              </span>
+            </button>
+
+            <div class="social-row">
+              <a href="#contact" class="circle-icon circle-icon--light" aria-label="Direct inquiry email">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="1.5" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+              </a>
+              <a
+                href="https://wa.me/6281128904410"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="circle-icon circle-icon--light"
+                aria-label="WhatsApp trade desk"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 12 19.5c-1.3 0-2.5-.3-3.6-.9L5 19z" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -164,7 +333,7 @@
 
     <!-- Band 2: 50/50 Split Services -->
     <section id="services" class="services-split">
-      <div class="services-media-col">
+      <div class="services-media-col" data-reveal="mask">
         <img
           src="./assets/images/services-tuna.webp"
           alt="Clean portioning of sashimi-grade ruby Yellowfin Tuna block inside cold-chain processing room"
@@ -177,16 +346,18 @@
 
       <div class="services-panel-col">
         <div class="services-panel-inner">
-          <span class="micro-label" data-i18n="servicesEyebrow">Layanan kami</span>
+          <div data-reveal="up">
+            <span class="micro-label" data-i18n="servicesEyebrow">Layanan kami</span>
 
-          <div class="services-heading-row">
-            <h2 class="section-heading" data-i18n="servicesHeading">Cara Kami Menjaga Kualitas</h2>
-            <a href="#contact" class="icon-btn" aria-label="Contact services team">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="1.5" />
-                <path d="M3 7l9 6 9-6" />
-              </svg>
-            </a>
+            <div class="services-heading-row">
+              <h2 class="section-heading" data-i18n="servicesHeading">Cara Kami Menjaga Kualitas</h2>
+              <a href="#contact" class="icon-btn" aria-label="Contact services team">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="1.5" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           <div id="services-grid" class="services-grid" aria-live="polite"></div>
@@ -198,7 +369,7 @@
     <section id="products" class="products-section">
       <div class="container">
         <div class="products-split-layout">
-          <div class="products-intro-col">
+          <div class="products-intro-col" data-reveal="up">
             <div class="products-intro-sticky">
               <span class="micro-label" data-i18n="productsEyebrow">Katalog produk</span>
               <h2 class="section-heading products-heading" data-i18n="productsHeading">
@@ -261,22 +432,24 @@
           </div>
         </div>
 
-        <div id="spec-matrix-panel" class="spec-matrix-panel" hidden>
-          <div class="table-scroll">
-            <table class="spec-table">
-              <thead>
-                <tr>
-                  <th data-i18n="specColProduct">Produk</th>
-                  <th data-i18n="specColSpecies">Spesies</th>
-                  <th data-i18n="specColFlow">Arus</th>
-                  <th data-i18n="specColGrade">Grade</th>
-                  <th data-i18n="specColTemp">Suhu</th>
-                  <th data-i18n="specColMoq">MOQ</th>
-                  <th data-i18n="specColHsCode">HS Code</th>
-                </tr>
-              </thead>
-              <tbody id="spec-matrix-body"></tbody>
-            </table>
+        <div id="spec-matrix-panel" class="spec-matrix-panel" aria-hidden="true">
+          <div class="spec-matrix-inner">
+            <div class="table-scroll">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="specColProduct">Produk</th>
+                    <th data-i18n="specColSpecies">Spesies</th>
+                    <th data-i18n="specColFlow">Arus</th>
+                    <th data-i18n="specColGrade">Grade</th>
+                    <th data-i18n="specColTemp">Suhu</th>
+                    <th data-i18n="specColMoq">MOQ</th>
+                    <th data-i18n="specColHsCode">HS Code</th>
+                  </tr>
+                </thead>
+                <tbody id="spec-matrix-body"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -285,7 +458,7 @@
     <!-- Band 4: Deep Ocean Navy About & Quote -->
     <section id="about" class="about-section">
       <div class="container about-grid">
-        <figure class="about-media">
+        <figure class="about-media" data-reveal="mask">
           <img
             src="./assets/images/about-maritime.webp"
             alt="Deep-blue ocean cargo vessel crossing calm Indonesian waters at blue hour"
@@ -297,7 +470,7 @@
         </figure>
 
         <div class="about-content">
-          <div class="about-top">
+          <div class="about-top" data-reveal="up">
             <span class="micro-label micro-label--light" data-i18n="aboutEyebrow">Perusahaan</span>
             <h2 class="section-heading section-heading--light about-heading" data-i18n="aboutHeading">
               Mitra perdagangan laut dengan standar dingin teruji dan kepatuhan penuh.
@@ -318,7 +491,7 @@
             </button>
           </div>
 
-          <div class="about-quote-block">
+          <div class="about-quote-block" data-reveal="up">
             <blockquote class="about-quote" data-i18n="aboutQuote">
               “Kesegaran Tuna dan Salmon bukan soal keberuntungan. Ia dijaga lewat ketepatan suhu, pencatatan asal tangkapan, dan ketelitian di setiap pelabuhan.”
             </blockquote>
@@ -367,7 +540,7 @@
     <!-- Band 5: Product Explanations & Trade Guides -->
     <section id="insights" class="insights-section">
       <div class="container">
-        <div class="insights-head">
+        <div class="insights-head" data-reveal="up">
           <div>
             <span class="micro-label" data-i18n="insightsEyebrow">Penjelasan & Panduan</span>
             <h2 class="section-heading insights-heading" data-i18n="insightsHeading">
@@ -385,9 +558,10 @@
       </div>
     </section>
 
-    <!-- Band 6: Wide Panoramic Ocean Banner -->
+    <!-- Band 6: Wide Banner with Subtle Parallax -->
     <section class="banner-section" aria-label="Indonesian maritime horizon">
       <img
+        id="banner-parallax-img"
         src="./assets/images/banner-ocean.webp"
         alt="Calm deep cobalt-blue Indonesian ocean horizon under pale cool morning mist"
         width="1800"
@@ -398,11 +572,11 @@
     </section>
   </main>
 
-  <!-- Band 7: Deep Ocean Navy Footer + Signature Pure White Contact Card -->
+  <!-- Band 7: Deep Ocean Navy Footer + Signature White Contact Card -->
   <footer id="contact" class="footer-section">
     <div class="container footer-grid">
       <div class="footer-left">
-        <div class="footer-brand-block">
+        <div class="footer-brand-block" data-reveal="up">
           <a href="#top" class="brand-link brand-link--light" aria-label="nusaocean top">
             <svg class="brand-mark" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
               <path d="M2 16.5C6.5 9.5 11.5 7 17.5 7C22.5 7 25.5 10.5 27 13C23.5 17.5 18.5 20.5 12.5 20.5C7.5 20.5 4 18.5 2 16.5Z" fill="#FFFFFF" />
@@ -437,13 +611,18 @@
             </p>
           </div>
 
-          <p class="footer-legal" data-i18n="footerCopyright">
-            © 2026 PT Nusa Ocean Maritim. Seluruh hak cipta dilindungi.
-          </p>
+          <div class="footer-legal-group">
+            <p class="footer-legal" data-i18n="footerCopyright">
+              © 2026 PT Nusa Ocean Maritim. Seluruh hak cipta dilindungi.
+            </p>
+            <p class="footer-video-credit" data-i18n="videoCreditLabel">
+              Video latar: Bobak Ha’Eri · Wikimedia Commons (CC BY 3.0)
+            </p>
+          </div>
         </div>
       </div>
 
-      <div class="contact-card">
+      <div class="contact-card" data-reveal="up">
         <span class="micro-label" data-i18n="contactEyebrow">Mulai Penawaran</span>
         <h3 class="contact-card-heading" data-i18n="contactHeading">
           Ceritakan kebutuhan pasokan Tuna atau Salmon Anda.

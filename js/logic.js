@@ -174,3 +174,23 @@ export function getTranslationCompleteness(i18n, products, services, guides) {
     invalidItems,
   };
 }
+
+export function computeScrollProgress(scrollY, scrollHeight, innerHeight) {
+  const maxScroll = Number(scrollHeight) - Number(innerHeight);
+  if (!Number.isFinite(maxScroll) || maxScroll <= 0) return 0;
+  const raw = Number(scrollY) / maxScroll;
+  if (!Number.isFinite(raw)) return 0;
+  return Math.min(1, Math.max(0, raw));
+}
+
+export function computeParallaxOffset(rectTop, viewportHeight, maxShift = 28) {
+  const vh = Number(viewportHeight);
+  const top = Number(rectTop);
+  const shift = Number(maxShift);
+  if (!Number.isFinite(vh) || vh <= 0 || !Number.isFinite(top) || !Number.isFinite(shift)) {
+    return 0;
+  }
+  const progress = (vh / 2 - top) / vh;
+  const clamped = Math.min(1, Math.max(-1, progress));
+  return Math.round(clamped * shift * 100) / 100;
+}

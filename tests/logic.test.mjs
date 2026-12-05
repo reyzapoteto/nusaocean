@@ -11,6 +11,8 @@ import {
   validateInquiryForm,
   buildInquiryLinks,
   getTranslationCompleteness,
+  computeScrollProgress,
+  computeParallaxOffset,
 } from '../js/logic.js';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -136,4 +138,27 @@ test('asset & relative path integrity across HTML and data modules', () => {
     assert.ok(fs.existsSync(abs), `Missing product image: ${product.image}`);
     assert.ok(fs.statSync(abs).size > 0, `Empty product image: ${product.image}`);
   }
+
+  // Verify hero tuna slicing video assets exist via relative ./ paths
+  assert.ok(html.includes('./assets/video/hero-tuna-slicing.webm'), 'index.html must reference ./assets/video/hero-tuna-slicing.webm');
+  assert.ok(html.includes('./assets/video/hero-tuna-slicing.mp4'), 'index.html must reference ./assets/video/hero-tuna-slicing.mp4');
+});
+
+test('computeScrollProgress returns clamped [0, 1] progress and handles non-scrollable pages', () => {
+  assert.equal(computeScrollProgress(0, 1000, 1000), 0);
+  assert.equal(computeScrollProgress(200, 900, 1000), 0);
+  assert.equal(computeScrollProgress(0, 3000, 1000), 0);
+  assert.equal(computeScrollProgress(1000, 3000, 1000), 0.5);
+  assert.equal(computeScrollProgress(2000, 3000, 1000), 1);
+  assert.equal(computeScrollProgress(2500, 3000, 1000), 1);
+  assert.equal(computeScrollProgress(-50, 3000, 1000), 0);
+});
+
+test('computeParallaxOffset computes bounded centered viewport offset', () => {
+  assert.equal(computeParallaxOffset(500, 1000, 28), 0);
+  assert.equal(computeParallaxOffset(0, 1000, 28), 14);
+  assert.equal(computeParallaxOffset(1000, 1000, 28), -14);
+  assert.equal(computeParallaxOffset(-1000, 1000, 28), 28);
+  assert.equal(computeParallaxOffset(2500, 1000, 28), -28);
+  assert.equal(computeParallaxOffset(100, 0, 28), 0);
 });

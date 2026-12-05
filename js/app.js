@@ -1,5 +1,12 @@
 import { SITE_CONFIG, I18N, SERVICES, PRODUCTS, GUIDES } from './data.js';
-import { filterProducts, findItemById, validateInquiryForm, buildInquiryLinks } from './logic.js';
+import {
+  filterProducts,
+  findItemById,
+  validateInquiryForm,
+  buildInquiryLinks,
+  computeScrollProgress,
+  computeParallaxOffset,
+} from './logic.js';
 
 const STORAGE_LANG_KEY = 'nusaocean_lang';
 
@@ -9,6 +16,13 @@ const state = {
   matrixOpen: false,
   lastInquirySummary: '',
 };
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let revealObserver = null;
 
 function getInitialLang() {
   try {
@@ -26,6 +40,36 @@ function saveLang(lang) {
   } catch {
     // Ignore storage restriction
   }
+}
+
+function observeReveals(root = document) {
+  const targets = root.querySelectorAll('[data-reveal]');
+  if (!targets.length) return;
+
+  if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+    targets.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
+    );
+  }
+
+  targets.forEach((el) => {
+    if (!el.classList.contains('is-visible')) {
+      revealObserver.observe(el);
+    }
+  });
 }
 
 function applyStaticTranslations(lang) {
@@ -63,6 +107,7 @@ function applyStaticTranslations(lang) {
   });
 
   updateMatrixButtonLabel();
+  syncVideoButtonState();
 }
 
 function updateMatrixButtonLabel() {
@@ -76,6 +121,134 @@ function updateMatrixButtonLabel() {
   btn.setAttribute('aria-expanded', String(state.matrixOpen));
 }
 
+function syncVideoButtonState() {
+  const video = document.getElementById('hero-video');
+  const toggleBtn = document.getElementById('hero-video-toggle');
+  const iconEl = document.getElementById('video-control-icon');
+  const labelEl = document.getElementById('video-control-label');
+  if (!video || !toggleBtn || !iconEl || !labelEl) return;
+
+  const dict = I18N[state.lang];
+  const isPaused = video.paused;
+  iconEl.textContent = isPaused ? '▶' : '❚❚';
+  labelEl.textContent = isPaused ? dict.videoPlayText : dict.videoPauseText;
+  toggleBtn.setAttribute('aria-label', isPaused ? dict.videoPlayLabel : dict.videoPauseLabel);
+  toggleBtn.setAttribute('aria-pressed', String(isPaused));
+}
+
+function setupHeroVideo() {
+  const video = document.getElementById('hero-video');
+  const toggleBtn = document.getElementById('hero-video-toggle');
+  const progressBar = document.getElementById('hero-video-progress');
+  if (!video || !toggleBtn) return;
+
+  if (prefersReducedMotion()) {
+    video.pause();
+  } else {
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        syncVideoButtonState();
+      });
+    }
+  }
+
+  video.addEventListener('play', syncVideoButtonState);
+  video.addEventListener('pause', syncVideoButtonState);
+
+  if (progressBar) {
+    video.addEventListener('timeupdate', () => {
+      if (!video.duration || !Number.isFinite(video.duration)) return;
+      const ratio = Math.min(1, Math.max(0, video.currentTime / video.duration));
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    });
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    if (video.paused) {
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } else {
+      video.pause();
+    }
+  });
+
+  syncVideoButtonState();
+}
+
+function setupTunaSliceAnimation() {
+  const svg = document.getElementById('tuna-cut-svg');
+  const replayBtn = document.getElementById('replay-slice-btn');
+  if (!svg) return;
+
+  const restartAnimation = () => {
+    svg.classList.remove('is-playing');
+    void svg.getBoundingClientRect();
+    svg.classList.add('is-playing');
+  };
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', restartAnimation);
+  }
+  svg.addEventListener('click', restartAnimation);
+}
+
+function setupHeaderScrollState() {
+  const header = document.getElementById('top');
+  const hero = document.getElementById('hero');
+  if (!header || !hero || typeof IntersectionObserver === 'undefined') return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const heroInView = entries[0]?.isIntersecting ?? true;
+      header.classList.toggle('site-header--hero', heroInView);
+      header.classList.toggle('site-header--scrolled', !heroInView);
+    },
+    { threshold: 0.12 },
+  );
+
+  observer.observe(hero);
+}
+
+function setupScrollProgressAndParallax() {
+  const progressBar = document.getElementById('scroll-progress');
+  const bannerImg = document.getElementById('banner-parallax-img');
+  if (!progressBar && !bannerImg) return;
+
+  let ticking = false;
+  const reduceMotion = prefersReducedMotion();
+
+  const update = () => {
+    ticking = false;
+    if (progressBar) {
+      const progress = computeScrollProgress(
+        window.scrollY || window.pageYOffset,
+        document.documentElement.scrollHeight,
+        window.innerHeight,
+      );
+      progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    if (bannerImg && !reduceMotion) {
+      const rect = bannerImg.parentElement?.getBoundingClientRect();
+      if (rect) {
+        const shift = computeParallaxOffset(rect.top, window.innerHeight, 28);
+        bannerImg.style.transform = `translate3d(0, ${shift}px, 0)`;
+      }
+    }
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  update();
+}
+
 function renderServices() {
   const container = document.getElementById('services-grid');
   if (!container) return;
@@ -83,12 +256,14 @@ function renderServices() {
   const key = state.lang === 'en' ? 'enContent' : 'idContent';
 
   container.innerHTML = '';
-  SERVICES.forEach((svc) => {
+  SERVICES.forEach((svc, idx) => {
     const content = svc[key];
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'service-card';
     btn.dataset.serviceId = svc.id;
+    btn.setAttribute('data-reveal', 'up');
+    btn.style.setProperty('--stagger', `${idx * 75}ms`);
     btn.innerHTML = `
       <div>
         <span class="service-num">${svc.number}</span>
@@ -107,6 +282,8 @@ function renderServices() {
     btn.addEventListener('click', () => openServiceModal(svc));
     container.appendChild(btn);
   });
+
+  observeReveals(container);
 }
 
 function renderProducts() {
@@ -120,6 +297,8 @@ function renderProducts() {
     const content = prod[key];
     const row = document.createElement('article');
     row.className = 'product-row';
+    row.setAttribute('data-reveal', 'up');
+    row.style.setProperty('--stagger', `${index * 80}ms`);
 
     const thumbBtn = document.createElement('button');
     thumbBtn.type = 'button';
@@ -164,6 +343,7 @@ function renderProducts() {
     container.appendChild(row);
   });
 
+  observeReveals(container);
   renderSpecMatrix();
 }
 
@@ -202,10 +382,12 @@ function renderGuides() {
   const key = state.lang === 'en' ? 'enContent' : 'idContent';
 
   container.innerHTML = '';
-  GUIDES.forEach((guide) => {
+  GUIDES.forEach((guide, idx) => {
     const content = guide[key];
     const card = document.createElement('article');
     card.className = 'guide-card';
+    card.setAttribute('data-reveal', 'up');
+    card.style.setProperty('--stagger', `${idx * 90}ms`);
     card.innerHTML = `
       <span class="guide-category"></span>
       <div class="guide-body-top">
@@ -226,6 +408,8 @@ function renderGuides() {
     card.querySelector('.guide-read-btn').addEventListener('click', () => openGuideModal(guide));
     container.appendChild(card);
   });
+
+  observeReveals(container);
 }
 
 function prefillInquiry(topic, note) {
@@ -234,7 +418,7 @@ function prefillInquiry(topic, note) {
   const contactSection = document.getElementById('contact');
   if (topicSelect && topic) topicSelect.value = topic;
   if (messageInput && note) messageInput.value = note;
-  if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+  if (contactSection) contactSection.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   const nameInput = document.getElementById('rfq-name');
   if (nameInput) {
     setTimeout(() => nameInput.focus({ preventScroll: true }), 350);
@@ -472,7 +656,8 @@ function setupFiltersAndMatrix() {
   if (matrixBtn && matrixPanel) {
     matrixBtn.addEventListener('click', () => {
       state.matrixOpen = !state.matrixOpen;
-      matrixPanel.hidden = !state.matrixOpen;
+      matrixPanel.classList.toggle('is-open', state.matrixOpen);
+      matrixPanel.setAttribute('aria-hidden', String(!state.matrixOpen));
       updateMatrixButtonLabel();
     });
   }
@@ -543,24 +728,45 @@ function setupRfqForm() {
 }
 
 function setLanguage(lang) {
-  state.lang = lang === 'en' ? 'en' : 'id';
-  saveLang(state.lang);
-  applyStaticTranslations(state.lang);
-  renderServices();
-  renderProducts();
-  renderGuides();
+  const next = lang === 'en' ? 'en' : 'id';
+  state.lang = next;
+  saveLang(next);
+
+  const swap = () => {
+    applyStaticTranslations(next);
+    renderServices();
+    renderProducts();
+    renderGuides();
+  };
+
+  if (prefersReducedMotion()) {
+    swap();
+    return;
+  }
+
+  document.body.classList.add('is-lang-switching');
+  setTimeout(() => {
+    swap();
+    document.body.classList.remove('is-lang-switching');
+  }, 140);
 }
 
 function init() {
+  document.documentElement.classList.add('has-motion');
   state.lang = getInitialLang();
   applyStaticTranslations(state.lang);
   renderServices();
   renderProducts();
   renderGuides();
+  observeReveals(document);
   setupDrawer();
   setupModalControls();
   setupFiltersAndMatrix();
   setupRfqForm();
+  setupHeroVideo();
+  setupTunaSliceAnimation();
+  setupHeaderScrollState();
+  setupScrollProgressAndParallax();
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

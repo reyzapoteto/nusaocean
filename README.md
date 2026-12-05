@@ -6,22 +6,17 @@ Landing page B2B responsif untuk perdagangan ekspor ikan Tuna Indonesia (`Thunnu
 
 ## Fitur Utama
 
+- **Full-Bleed Hero Background Video + Animasi Pemotongan Tuna Fresh:** Latar video 1080p pemotongan Tuna & Salmon yang di-color-grade bernuansa biru laut dengan kontrol Play/Pause, progress bar, dan panel animasi SVG/CSS presisi (*Yanagiba* memotong *Yellowfin Tuna Loin* menjadi irisan sashimi 18 mm lengkap dengan efek kabut dingin `-60°C ULT` dan tombol *Potong ulang*).
+- **Transisi Editorial Halus:** Header adaptif transparan-ke-putih, garis progres gulir, masked line reveal pada headline, curtain unmasking untuk foto utama, staggered reveal kartu layanan & panduan, akordion CSS Grid untuk matriks spesifikasi produk, crossfade bahasa, dan parallax ringan pada banner.
 - **Editorial Blue Minimalism:** Tipografi bersih (`Plus Jakarta Sans`), palet biru es `#E6F1FC`, aksen cobalt `#1565D8`, dan kontras deep ocean navy `#081426`.
 - **Dwi-Bahasa (`ID | EN`):** Pengalih bahasa instan di header dengan penyimpanan preferensi di `localStorage`.
-- **Katalog Produk & Filter:** Filter kategori (`Semua`, `Ekspor Tuna`, `Impor Salmon`), modal spesifikasi lengkap (spesies, grade, potongan, rantai dingin, MOQ, HS Code, sertifikasi), serta matriks perbandingan interaktif.
-- **Penjelasan Produk & Panduan Regulasi:** Artikel penjelasan mendalam mengenai grade Tuna AAA/AA/A, logistik udara Salmon 0–2°C, dan dokumen kepabeanan (BKIPM, SKP KKP, EU Catch Certificate).
+- **Katalog Produk & Filter:** Filter kategori (`Semua`, `Ekspor Tuna`, `Impor Salmon`), modal spesifikasi lengkap, serta matriks perbandingan interaktif.
+- **Penjelasan Produk & Panduan Regulasi:** 3 panduan mendalam mengenai grade Tuna AAA/AA/A, logistik udara Salmon `0–2°C`, dan dokumen kepabeanan (BKIPM, SKP KKP, EU Catch Certificate).
 - **Formulir Penawaran (RFQ):** Validasi formulir langsung dengan tautan cepat ke WhatsApp, aplikasi Email (`mailto:`), dan tombol salin ringkasan.
-- **Responsif Penuh:** Dioptimalkan untuk layar mobile, tablet, dan desktop tanpa dependensi runtime atau build step.
 
-## Struktur Berkas
+## Atribusi Media
 
-- `index.html` — Struktur semantik 7 section utama + modal aksesibel (`<dialog>`)
-- `css/styles.css` — Layout grid responsif dan sistem desain biru minimalis
-- `js/data.js` — Data produk, layanan, panduan penjelasan, dan kamus `ID`/`EN`
-- `js/logic.js` — Fungsi murni filter produk, validasi formulir, dan pembentuk tautan RFQ
-- `js/app.js` — Inisialisasi UI, state bahasa, drawer navigasi, dan event handler
-- `assets/` — Favicon SVG dan foto editorial teroptimasi format WebP (`368 KB` total)
-- `tests/logic.test.mjs` — Pengujian unit & integritas aset dengan `node --test`
+- **Video Latar Hero (`hero-tuna-slicing.webm` / `.mp4`):** *Sushi Masaki Saito clip* oleh Bobak Ha'Eri via Wikimedia Commons, dilisensikan di bawah [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
 
 ## Menjalankan Secara Lokal
 

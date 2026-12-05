@@ -176,23 +176,6 @@ function setupHeroVideo() {
   syncVideoButtonState();
 }
 
-function setupTunaSliceAnimation() {
-  const svg = document.getElementById('tuna-cut-svg');
-  const replayBtn = document.getElementById('replay-slice-btn');
-  if (!svg) return;
-
-  const restartAnimation = () => {
-    svg.classList.remove('is-playing');
-    void svg.getBoundingClientRect();
-    svg.classList.add('is-playing');
-  };
-
-  if (replayBtn) {
-    replayBtn.addEventListener('click', restartAnimation);
-  }
-  svg.addEventListener('click', restartAnimation);
-}
-
 function setupHeaderScrollState() {
   const header = document.getElementById('top');
   const hero = document.getElementById('hero');
@@ -212,8 +195,8 @@ function setupHeaderScrollState() {
 
 function setupScrollProgressAndParallax() {
   const progressBar = document.getElementById('scroll-progress');
-  const bannerImg = document.getElementById('banner-parallax-img');
-  if (!progressBar && !bannerImg) return;
+  const bannerVideo = document.getElementById('banner-video');
+  if (!progressBar && !bannerVideo) return;
 
   let ticking = false;
   const reduceMotion = prefersReducedMotion();
@@ -229,11 +212,11 @@ function setupScrollProgressAndParallax() {
       progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
     }
 
-    if (bannerImg && !reduceMotion) {
-      const rect = bannerImg.parentElement?.getBoundingClientRect();
+    if (bannerVideo && !reduceMotion) {
+      const rect = bannerVideo.parentElement?.getBoundingClientRect();
       if (rect) {
         const shift = computeParallaxOffset(rect.top, window.innerHeight, 28);
-        bannerImg.style.transform = `translate3d(0, ${shift}px, 0)`;
+        bannerVideo.style.transform = `translate3d(0, ${shift}px, 0)`;
       }
     }
   };
@@ -247,6 +230,37 @@ function setupScrollProgressAndParallax() {
 
   window.addEventListener('scroll', onScroll, { passive: true });
   update();
+}
+
+function setupBannerVideo() {
+  const bannerVideo = document.getElementById('banner-video');
+  if (!bannerVideo) return;
+
+  if (prefersReducedMotion()) {
+    bannerVideo.pause();
+    return;
+  }
+
+  if (typeof IntersectionObserver === 'undefined') {
+    const p = bannerVideo.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const isVisible = entries[0]?.isIntersecting ?? false;
+      if (isVisible) {
+        const p = bannerVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        bannerVideo.pause();
+      }
+    },
+    { threshold: 0.05 },
+  );
+
+  observer.observe(bannerVideo);
 }
 
 function renderServices() {
@@ -764,7 +778,7 @@ function init() {
   setupFiltersAndMatrix();
   setupRfqForm();
   setupHeroVideo();
-  setupTunaSliceAnimation();
+  setupBannerVideo();
   setupHeaderScrollState();
   setupScrollProgressAndParallax();
 

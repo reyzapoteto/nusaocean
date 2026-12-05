@@ -6,8 +6,8 @@ Landing page B2B responsif untuk perdagangan ekspor ikan Tuna Indonesia (`Thunnu
 
 ## Fitur Utama
 
-- **Full-Bleed Hero Background Video + Animasi Pemotongan Tuna Fresh:** Latar video 1080p pemotongan Tuna & Salmon yang di-color-grade bernuansa biru laut dengan kontrol Play/Pause, progress bar, dan panel animasi SVG/CSS presisi (*Yanagiba* memotong *Yellowfin Tuna Loin* menjadi irisan sashimi 18 mm lengkap dengan efek kabut dingin `-60°C ULT` dan tombol *Potong ulang*).
-- **Transisi Editorial Halus:** Header adaptif transparan-ke-putih, garis progres gulir, masked line reveal pada headline, curtain unmasking untuk foto utama, staggered reveal kartu layanan & panduan, akordion CSS Grid untuk matriks spesifikasi produk, crossfade bahasa, dan parallax ringan pada banner.
+- **Full-Bleed Ice Frozen Salmon Hero Video & Banner Laut Bergerak:** Hero section memakai video loop HD Ice Frozen Salmon (`hero-ice-salmon.mp4`) dengan kabut dingin `-60°C`, kontrol Play/Pause, dan progress bar; sedangkan banner pemisah memakai video udara laut biru (`banner-ocean.webm` / `.mp4`) dengan parallax halus.
+- **Transisi Editorial Halus:** Header adaptif transparan-ke-putih, garis progres gulir, masked line reveal pada headline, curtain unmasking untuk foto utama, staggered reveal kartu layanan & panduan, akordion CSS Grid untuk matriks spesifikasi produk, dan crossfade bahasa.
 - **Editorial Blue Minimalism:** Tipografi bersih (`Plus Jakarta Sans`), palet biru es `#E6F1FC`, aksen cobalt `#1565D8`, dan kontras deep ocean navy `#081426`.
 - **Dwi-Bahasa (`ID | EN`):** Pengalih bahasa instan di header dengan penyimpanan preferensi di `localStorage`.
 - **Katalog Produk & Filter:** Filter kategori (`Semua`, `Ekspor Tuna`, `Impor Salmon`), modal spesifikasi lengkap, serta matriks perbandingan interaktif.
@@ -16,7 +16,8 @@ Landing page B2B responsif untuk perdagangan ekspor ikan Tuna Indonesia (`Thunnu
 
 ## Atribusi Media
 
-- **Video Latar Hero (`hero-tuna-slicing.webm` / `.mp4`):** *Sushi Masaki Saito clip* oleh Bobak Ha'Eri via Wikimedia Commons, dilisensikan di bawah [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+- **Video Latar Hero (`hero-ice-salmon.mp4`):** Video loop cold-chain Ice Frozen Salmon kustom beresolusi HD.
+- **Video Banner Laut (`banner-ocean.webm` / `.mp4`):** *Aerial Shot Of Sea With Speedboat* via Wikimedia Commons (CC0 Public Domain).
 
 ## Menjalankan Secara Lokal
 

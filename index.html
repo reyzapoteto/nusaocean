@@ -103,7 +103,7 @@
   </aside>
 
   <main>
-    <!-- Band 1: Full-Bleed Hero Background Video + Precision Fresh Tuna Slicing Animation -->
+    <!-- Band 1: Full-Bleed Ice Frozen Salmon Background Video Hero -->
     <section id="hero" class="hero-section hero-section--video">
       <div class="hero-video-layer">
         <video
@@ -114,11 +114,10 @@
           loop
           playsinline
           preload="metadata"
-          poster="./assets/images/services-tuna.webp"
+          poster="./assets/images/hero-ice-salmon-poster.webp"
           aria-hidden="true"
         >
-          <source src="./assets/video/hero-tuna-slicing.webm" type="video/webm" />
-          <source src="./assets/video/hero-tuna-slicing.mp4" type="video/mp4" />
+          <source src="./assets/video/hero-ice-salmon.mp4" type="video/mp4" />
         </video>
         <div class="hero-scrim" aria-hidden="true"></div>
       </div>
@@ -128,7 +127,7 @@
           <div class="hero-headline-col">
             <div class="hero-live-pill">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span data-i18n="videoBadge">Live · Pemotongan Tuna Fresh</span>
+              <span data-i18n="videoBadge">Cold-Chain · Ice Frozen Salmon &amp; Tuna</span>
             </div>
 
             <h1 class="hero-title">
@@ -137,138 +136,6 @@
               <span class="line-mask"><span class="line-inner" style="--line-delay: 0.32s;" data-i18n="heroTitleLine3">Salmon global.</span></span>
             </h1>
           </div>
-
-          <aside id="tuna-cut-stage" class="tuna-stage-card" aria-label="Fresh Yellowfin Tuna Slicing Animation">
-            <div class="tuna-stage-head">
-              <span class="micro-label micro-label--light" data-i18n="slicingEyebrow">Presisi Potongan · Grade AAA</span>
-              <span class="temp-pill">
-                <span class="pulse-dot" aria-hidden="true"></span>
-                <span data-i18n="slicingTemp">-60°C ULT</span>
-              </span>
-            </div>
-
-            <div class="tuna-cut-canvas">
-              <svg
-                id="tuna-cut-svg"
-                class="tuna-cut-svg is-playing"
-                viewBox="0 0 420 220"
-                role="img"
-                aria-label="Animasi pemotongan ikan tuna fresh sashimi presisi"
-              >
-                <defs>
-                  <linearGradient id="boardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#173154" />
-                    <stop offset="100%" stop-color="#0B1C34" />
-                  </linearGradient>
-                  <linearGradient id="tunaDeep" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#9B162C" />
-                    <stop offset="55%" stop-color="#CF2B44" />
-                    <stop offset="100%" stop-color="#E74E5B" />
-                  </linearGradient>
-                  <linearGradient id="tunaFlesh" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#BA2139" />
-                    <stop offset="60%" stop-color="#EC5665" />
-                    <stop offset="100%" stop-color="#FF838C" />
-                  </linearGradient>
-                  <linearGradient id="tunaGloss" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="rgba(255,255,255,0.34)" />
-                    <stop offset="100%" stop-color="rgba(255,255,255,0)" />
-                  </linearGradient>
-                  <linearGradient id="steelBlade" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FFFFFF" />
-                    <stop offset="50%" stop-color="#D4E3F6" />
-                    <stop offset="100%" stop-color="#879FC2" />
-                  </linearGradient>
-                  <linearGradient id="ebonyHandle" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#0B172B" />
-                    <stop offset="100%" stop-color="#223D66" />
-                  </linearGradient>
-                  <radialGradient id="mistGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="rgba(230,241,252,0.34)" />
-                    <stop offset="100%" stop-color="rgba(230,241,252,0)" />
-                  </radialGradient>
-                </defs>
-
-                <!-- Cool architectural slate cutting surface -->
-                <rect x="20" y="152" width="380" height="44" rx="5" fill="url(#boardGrad)" stroke="rgba(230,241,252,0.22)" stroke-width="1" />
-                <line x1="26" y1="154" x2="394" y2="154" stroke="rgba(230,241,252,0.35)" stroke-width="1" />
-
-                <!-- Crushed ice accents -->
-                <polygon points="48,162 56,158 61,164 52,167" fill="rgba(230,241,252,0.45)" />
-                <polygon points="342,164 352,159 357,165 347,168" fill="rgba(230,241,252,0.42)" />
-                <circle cx="312" cy="166" r="2.2" fill="rgba(230,241,252,0.5)" />
-                <circle cx="72" cy="167" r="1.8" fill="rgba(230,241,252,0.4)" />
-
-                <!-- Precision 18mm ruler ticks -->
-                <g class="cut-guides" stroke="rgba(147,197,253,0.65)" stroke-width="1" stroke-dasharray="3 3">
-                  <line x1="186" y1="90" x2="186" y2="178" />
-                  <line x1="214" y1="90" x2="214" y2="178" />
-                  <line x1="242" y1="90" x2="242" y2="178" />
-                </g>
-                <text x="186" y="188" fill="#9EB1CB" font-size="9" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="0.06em">18 mm</text>
-                <text x="214" y="188" fill="#9EB1CB" font-size="9" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="0.06em">18 mm</text>
-                <text x="242" y="188" fill="#9EB1CB" font-size="9" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="0.06em">18 mm</text>
-
-                <!-- Main Fresh Yellowfin Tuna Loin Block -->
-                <g class="tuna-loin-base">
-                  <path d="M56,118 C64,100 94,94 146,94 L186,94 L186,158 L56,158 Z" fill="url(#tunaDeep)" />
-                  <path d="M62,118 C72,104 98,98 148,98 L184,98 L184,122 L62,122 Z" fill="url(#tunaGloss)" opacity="0.55" />
-                  <path d="M74,132 Q115,126 176,133" fill="none" stroke="rgba(255,228,232,0.34)" stroke-width="1.3" />
-                  <path d="M78,144 Q124,138 178,145" fill="none" stroke="rgba(255,228,232,0.28)" stroke-width="1.1" />
-                  <rect x="182" y="94" width="4" height="64" fill="rgba(255,190,196,0.45)" />
-                </g>
-
-                <!-- Fresh Sashimi Slice 3 (Inner cut, detaches 3rd) -->
-                <g class="tuna-slice tuna-slice-3">
-                  <path d="M188,94 L212,94 L212,158 L188,158 Z" fill="url(#tunaDeep)" />
-                  <path d="M192,98 L210,98 L210,154 L192,154 Z" fill="url(#tunaFlesh)" />
-                  <path d="M194,114 Q202,110 208,116" fill="none" stroke="rgba(255,235,238,0.48)" stroke-width="1.2" />
-                  <rect x="190" y="96" width="20" height="10" fill="url(#tunaGloss)" opacity="0.55" />
-                </g>
-
-                <!-- Fresh Sashimi Slice 2 (Middle cut, detaches 2nd) -->
-                <g class="tuna-slice tuna-slice-2">
-                  <path d="M216,94 L240,94 L240,158 L216,158 Z" fill="url(#tunaDeep)" />
-                  <path d="M220,98 L238,98 L238,154 L220,154 Z" fill="url(#tunaFlesh)" />
-                  <path d="M222,116 Q230,111 236,118" fill="none" stroke="rgba(255,235,238,0.48)" stroke-width="1.2" />
-                  <rect x="218" y="96" width="20" height="10" fill="url(#tunaGloss)" opacity="0.55" />
-                </g>
-
-                <!-- Fresh Sashimi Slice 1 (Outer cut, detaches 1st) -->
-                <g class="tuna-slice tuna-slice-1">
-                  <path d="M244,94 L268,94 C272,96 274,104 274,116 L274,158 L244,158 Z" fill="url(#tunaDeep)" />
-                  <path d="M248,98 L266,98 L269,154 L248,154 Z" fill="url(#tunaFlesh)" />
-                  <path d="M250,118 Q258,113 265,120" fill="none" stroke="rgba(255,235,238,0.52)" stroke-width="1.2" />
-                  <rect x="246" y="96" width="20" height="10" fill="url(#tunaGloss)" opacity="0.55" />
-                </g>
-
-                <!-- Cold-Chain -60°C Mist Wisps -->
-                <g class="cold-mist-group" aria-hidden="true">
-                  <circle class="cold-mist cold-mist-1" cx="120" cy="86" r="18" fill="url(#mistGrad)" />
-                  <circle class="cold-mist cold-mist-2" cx="205" cy="82" r="22" fill="url(#mistGrad)" />
-                  <circle class="cold-mist cold-mist-3" cx="265" cy="88" r="16" fill="url(#mistGrad)" />
-                </g>
-
-                <!-- Gleaming Japanese Yanagiba Sashimi Blade -->
-                <g class="yanagiba-blade">
-                  <path d="M0,0 L122,-18 C134,-19 144,-14 148,-8 L138,-3 L0,5 Z" fill="url(#steelBlade)" />
-                  <line x1="2" y1="3.5" x2="140" y2="-6.5" stroke="#FFFFFF" stroke-width="1.2" opacity="0.9" />
-                  <rect x="-14" y="-3.5" width="16" height="9" rx="1.5" transform="rotate(-7)" fill="#3B82F6" opacity="0.85" />
-                  <rect x="-66" y="-8.5" width="54" height="11" rx="3" transform="rotate(-7)" fill="url(#ebonyHandle)" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" />
-                </g>
-              </svg>
-            </div>
-
-            <div class="tuna-stage-foot">
-              <p class="tuna-stage-caption" data-i18n="slicingCaption">
-                Yellowfin Tuna Loin — potongan sashimi 18 mm tanpa drip loss.
-              </p>
-              <button type="button" id="replay-slice-btn" class="stage-replay-btn">
-                <span data-i18n="slicingReplayBtn">Potong ulang</span>
-                <span aria-hidden="true">↻</span>
-              </button>
-            </div>
-          </aside>
         </div>
 
         <div class="hero-meta-block">
@@ -558,17 +425,23 @@
       </div>
     </section>
 
-    <!-- Band 6: Wide Banner with Subtle Parallax -->
+    <!-- Band 6: Wide Ocean Video Banner with Subtle Parallax -->
     <section class="banner-section" aria-label="Indonesian maritime horizon">
-      <img
-        id="banner-parallax-img"
-        src="./assets/images/banner-ocean.webp"
-        alt="Calm deep cobalt-blue Indonesian ocean horizon under pale cool morning mist"
-        width="1800"
-        height="640"
-        loading="lazy"
-        decoding="async"
-      />
+      <video
+        id="banner-video"
+        class="banner-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="./assets/images/banner-ocean.webp"
+        aria-hidden="true"
+      >
+        <source src="./assets/video/banner-ocean.webm" type="video/webm" />
+        <source src="./assets/video/banner-ocean.mp4" type="video/mp4" />
+      </video>
+      <div class="banner-scrim" aria-hidden="true"></div>
     </section>
   </main>
 
@@ -614,9 +487,6 @@
           <div class="footer-legal-group">
             <p class="footer-legal" data-i18n="footerCopyright">
               © 2026 PT Nusa Ocean Maritim. Seluruh hak cipta dilindungi.
-            </p>
-            <p class="footer-video-credit" data-i18n="videoCreditLabel">
-              Video latar: Bobak Ha’Eri · Wikimedia Commons (CC BY 3.0)
             </p>
           </div>
         </div>

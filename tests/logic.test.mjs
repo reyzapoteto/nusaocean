@@ -139,9 +139,13 @@ test('asset & relative path integrity across HTML and data modules', () => {
     assert.ok(fs.statSync(abs).size > 0, `Empty product image: ${product.image}`);
   }
 
-  // Verify hero tuna slicing video assets exist via relative ./ paths
-  assert.ok(html.includes('./assets/video/hero-tuna-slicing.webm'), 'index.html must reference ./assets/video/hero-tuna-slicing.webm');
-  assert.ok(html.includes('./assets/video/hero-tuna-slicing.mp4'), 'index.html must reference ./assets/video/hero-tuna-slicing.mp4');
+  // Verify Ice Frozen Salmon hero video + poster + ocean banner video via relative ./ paths
+  assert.ok(html.includes('./assets/video/hero-ice-salmon.mp4'), 'index.html must reference ./assets/video/hero-ice-salmon.mp4');
+  assert.ok(html.includes('./assets/images/hero-ice-salmon-poster.webp'), 'index.html must reference ./assets/images/hero-ice-salmon-poster.webp');
+  assert.ok(html.includes('./assets/video/banner-ocean.webm'), 'index.html must reference ./assets/video/banner-ocean.webm');
+  assert.ok(html.includes('./assets/video/banner-ocean.mp4'), 'index.html must reference ./assets/video/banner-ocean.mp4');
+  assert.equal(html.includes('tuna-cut-stage'), false, 'index.html must not contain removed tuna-cut-stage');
+  assert.equal(html.includes('hero-tuna-slicing'), false, 'index.html must not contain removed hero-tuna-slicing');
 });
 
 test('computeScrollProgress returns clamped [0, 1] progress and handles non-scrollable pages', () => {
